@@ -1,44 +1,46 @@
 pipeline {
     agent any
-tools {
-    jdk 'JDK21'
-    maven 'Maven3'
-}
-environment {
-    APP_NAME = 'maven-practice'
-    APP_VERSION = '1.0.0'
-    DEPLOY_ENV = 'development'
-    
-}
 
-    stage('Environment Check') {
-    steps {
-        sh 'java --version'
-        sh 'mvn --version'
-
-        sh 'echo "JAVA_HOME: $JAVA_HOME"'
-        sh 'echo "PATH: $PATH"'
-
-        sh 'which java'
-        sh 'which mvn'
-
-        sh 'echo "Application: $APP_NAME"'
-        sh 'echo "Version: $APP_VERSION"'
-        sh 'echo "Environment: $DEPLOY_ENV"'
+    tools {
+        jdk 'JDK21'
+        maven 'Maven3'
     }
-}
+
+    environment {
+        APP_NAME = 'maven-practice'
+        APP_VERSION = '1.0.0'
+        DEPLOY_ENV = 'development'
+    }
+
+    stages {
+        stage('Environment Check') {
+            steps {
+                sh 'java --version'
+                sh 'mvn --version'
+
+                sh 'echo "JAVA_HOME: $JAVA_HOME"'
+                sh 'echo "PATH: $PATH"'
+
+                sh 'which java'
+                sh 'which mvn'
+
+                sh 'echo "Application: $APP_NAME"'
+                sh 'echo "Version: $APP_VERSION"'
+                sh 'echo "Environment: $DEPLOY_ENV"'
+            }
+        }
 
         stage('Build and Test') {
             steps {
-                sh ' mvn clean package '
+                sh 'mvn clean package'
             }
         }
 
         stage('Verification') {
             steps {
-               sh ' ls -lh target/ '
-               sh 'java -jar target/maven-practice-1.0.0.jar'
-                
+                sh 'ls -lh target/'
+                sh 'java -jar target/maven-practice-1.0.0.jar'
             }
         }
     }
+}
