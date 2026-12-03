@@ -7,6 +7,6 @@ public class AppTest {
 
     @Test
     public void testAddition() {
-        assertEquals(4, 2 + 2);
+        assertEquals(5, 2 + 2);
     }
 }
