@@ -44,3 +44,19 @@ pipeline {
         }
     }
 }
+
+    post {
+        always {
+            junit 'target/surefire-reports/TEST-*.xml'
+        }
+
+        success {
+            archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
+            echo 'Pipeline succeeded! JAR archived.'
+        }
+
+        failure {
+            echo 'Pipeline failed! Check console output and test reports.'
+        }
+    }
+}  
