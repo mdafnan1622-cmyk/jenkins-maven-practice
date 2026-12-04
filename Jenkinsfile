@@ -58,6 +58,4 @@ pipeline {
             echo 'Pipeline failed! Check console output and test reports.'
         }
     }
-} 
-
-} 
+}  
