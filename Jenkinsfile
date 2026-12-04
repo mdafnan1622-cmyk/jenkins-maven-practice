@@ -33,10 +33,11 @@ pipeline {
         stage('Credentials Check') {
          steps {
          withCredentials([
-             string(credentialsId: 'practice-api-token',
+             string(credentialsId: 'invalid-api-token',
              variable: 'API_TOKEN')
 ]) {
 sh '''
+                        set +x
                         if [ -n "$API_TOKEN" ]; then
                             echo "API_TOKEN is set and contains a value."
                         else
