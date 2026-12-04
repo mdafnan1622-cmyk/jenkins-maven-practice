@@ -31,6 +31,11 @@ pipeline {
         }
 
         stage('Build and Test') {
+        post {
+              always {
+                      junit ' target/surefire-reports/TEST-*.xml '
+             }
+}
             steps {
                 sh 'mvn clean package'
             }
@@ -47,10 +52,6 @@ pipeline {
     }
 
     post {
-        always {
-            junit 'target/surefire-reports/TEST-*.xml'
-        }
-
         success {
             archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             echo 'Pipeline succeeded! JAR archived.'
