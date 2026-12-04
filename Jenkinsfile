@@ -39,7 +39,6 @@ pipeline {
         stage('Verification') {
             steps {
                 sh 'ls -la target/'
-                sh 'devopsbuild'
                 sh 'java -jar target/maven-practice-1.0.0.jar'
             }
         }
