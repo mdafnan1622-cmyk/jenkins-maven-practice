@@ -32,15 +32,24 @@ pipeline {
         }
 
         stage('Build and Test') {
-        post {
-              always {
-                      junit ' target/surefire-reports/TEST-*.xml '
-             }
-}
-            steps {
-                sh 'mvn clean package'
+    steps {
+        sh 'mvn clean package'
+    }
+
+    post {
+        always {
+            script {
+                if (fileExists('target/surefire-reports/TEST-com.devops.AppTest.xml')) {
+                    junit 'target/surefire-reports/TEST-*.xml'
+                } else if (currentBuild.currentResult == 'SUCCESS') {
+                    error 'Build succeeded but required test reports are missing.'
+                } else {
+                    echo 'No test reports generated. Check the original build failure.'
+                }
             }
         }
+    }
+}
 
         stage('Verification') {
             steps {
