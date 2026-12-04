@@ -33,7 +33,7 @@ pipeline {
         stage('Credentials Check') {
          steps {
          withCredentials([
-             string(credentialsId: 'invalid-api-token',
+             string(credentialsId: 'practice-api-token',
              variable: 'API_TOKEN')
 ]) {
 sh '''
