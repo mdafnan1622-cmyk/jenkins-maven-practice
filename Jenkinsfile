@@ -30,6 +30,23 @@ pipeline {
                 sh 'echo "Environment: $DEPLOY_ENV"'
             }
         }
+        stage('Credentials Check') {
+         steps {
+         withCredentials([
+             string(credentialsId: 'practice-api-token',
+             variable: 'API_TOKEN')
+]) {
+sh '''
+                        if [ -n "$API_TOKEN" ]; then
+                            echo "API_TOKEN is set and contains a value."
+                        else
+                            echo "API_TOKEN is empty!"
+                            exit 1
+                        fi
+                    '''
+}
+}
+}
 
         stage('Build and Test') {
     steps {
