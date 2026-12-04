@@ -15,6 +15,7 @@ pipeline {
     stages {
         stage('Environment Check') {
             steps {
+                sh 'rm -rf target/'
                 sh ' devopsvuild'
                 sh 'java --version'
                 sh 'mvn --version'
