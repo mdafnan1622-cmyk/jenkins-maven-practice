@@ -38,8 +38,10 @@ pipeline {
 
         stage('Verification') {
             steps {
+                sh ' pwd '
                 sh 'ls -la target/'
-                sh 'java -jar target/maven-practice-1.0.0.jar'
+                sh ' find . -type f -name "*.jar" '
+                sh 'java -jar /target/maven-practice-1.0.0.jar'
             }
         }
     }
