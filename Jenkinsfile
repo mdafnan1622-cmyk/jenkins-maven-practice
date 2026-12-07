@@ -108,6 +108,16 @@ stage('Docker Push') {
         }
     }
 }
+stage('Docker Deploy') {
+    steps {
+        sh '''
+            docker pull afnan1212/docker-practice:maven-$APP_VERSION
+
+            docker run --name "maven-deploy-$BUILD_NUMBER" \
+                afnan1212/docker-practice:maven-$APP_VERSION
+        '''
+    }
+}
     }
     post {
         success {
