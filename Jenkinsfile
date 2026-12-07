@@ -77,8 +77,12 @@ sh '''
                 sh 'java -jar target/maven-practice-1.0.0.jar'
             }
         }
+stage('Docker Build') {
+    steps {
+        sh 'docker build -t "$APP_NAME:$APP_VERSION" .'
     }
-
+}
+    }
     post {
         success {
             archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
