@@ -108,14 +108,26 @@ stage('Docker Push') {
         }
     }
 }
-stage('Docker Deploy') {
+stage('Kubernetes Deploy') {
     steps {
-        sh '''
-            docker pull afnan1212/docker-practice:maven-$APP_VERSION
+        withCredentials([
+            file(
+                credentialsId: 'kubeconfig-creds',
+                variable: 'KUBECONFIG'
+            )
+        ]) {
+            sh '''
+                kubectl delete job maven-job --ignore-not-found=true
 
-            docker run --name "maven-deploy-$BUILD_NUMBER" \
-                afnan1212/docker-practice:maven-$APP_VERSION
-        '''
+                kubectl apply -f k8s/job.yaml
+
+                kubectl wait --for=condition=complete job/maven-job --timeout=120s
+
+                kubectl get job maven-job
+
+                kubectl logs job/maven-job
+            '''
+        }
     }
 }
     }

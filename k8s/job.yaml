@@ -1,0 +1,13 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: maven-job
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      containers:
+        - name: maven-app
+          image: afnan1212/docker-practice:maven-1.0.0
+          imagePullPolicy: Always
+      restartPolicy: Never
